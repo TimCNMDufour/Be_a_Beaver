@@ -35,7 +35,9 @@ Leave the little terminal window open while you use the app. Close it (or press
 ## macOS blocked it?
 
 If you see *"Apple could not verify 'run.command' is free of malware"*, that's
-normal for downloaded scripts. Easiest fix: open Terminal and run
+normal for downloaded scripts. 
+Easiest fix: Go to System Settings → Privacy & Security → scroll to “run.command was blocked” → Allow Anyway
+Alternative fix: open Terminal and run
 
 ```bash
 cd ~/Downloads/be-a-beaver
