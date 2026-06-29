@@ -1,0 +1,142 @@
+/* ---- Color palette (warm + natural) ----
+   beige   #f5ecd7   soft yellow #f4d58d
+   wood    #8b5e34   dark brown  #4a3420
+   forest  #3e6b48
+*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --beige: #f5ecd7;
+  --beige-deep: #efe2c4;
+  --wood: #8b5e34;
+  --brown: #4a3420;
+  --yellow: #f4d58d;
+  --forest: #3e6b48;
+  --forest-dark: #2f5233;
+}
+
+body {
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* soft radial glow on the beige background */
+  background: radial-gradient(circle at 50% 0%, #fbf5e7 0%, var(--beige) 55%);
+  color: var(--brown);
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+  padding: 32px 20px 48px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-style: italic;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.title {
+  font-size: clamp(2.8rem, 9vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--wood);
+  text-shadow: 0 2px 0 rgba(74, 52, 32, 0.12);
+}
+
+/* The beaver bobs gently so the page feels alive */
+.beaver {
+  width: clamp(120px, 34vw, 180px);
+  height: auto;
+  animation: bob 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 10px rgba(74, 52, 32, 0.18));
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.quote {
+  font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.5;
+  min-height: 4.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--beige-deep);
+  border-radius: 22px;
+  padding: 22px 26px;
+  width: 100%;
+  /* fresh fade + rise every time the quote element re-mounts */
+  animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.button {
+  font-family: inherit;
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  font-weight: 800;
+  color: #fff;
+  background: var(--forest);
+  border: none;
+  border-radius: 999px;
+  padding: 18px 34px;
+  cursor: pointer;
+  /* the "ledge" under the button is what makes the press feel physical */
+  box-shadow: 0 6px 0 var(--forest-dark), 0 10px 18px rgba(47, 82, 51, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s ease;
+}
+
+.button:hover {
+  background: #467a52;
+}
+
+.button:active {
+  /* push the button down into its ledge for a satisfying click */
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--forest-dark), 0 3px 8px rgba(47, 82, 51, 0.3);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--wood);
+  outline-offset: 3px;
+}
+
+.footer {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--wood);
+  opacity: 0.8;
+}
+
+/* Be kind to people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .beaver { animation: none; }
+  .quote { animation: none; }
+  .button { transition: none; }
+}
